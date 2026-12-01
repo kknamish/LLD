@@ -54,7 +54,7 @@ class Stock:
     def notify(self):
         message = f'Price of {self.symbol} has reached {self.price}'
 
-        for observer in self._observers:
+        for observer in self._observers.copy():
             observer.update(message)
 
     def update_price(self, price: Decimal):
